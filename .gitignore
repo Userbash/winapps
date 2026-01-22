@@ -1,0 +1,66 @@
+# =============================================================================
+# WinApps Podman - Git Ignore
+# =============================================================================
+
+# Runtime directories
+storage/
+*.qcow2
+*.img
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local configuration (user-specific)
+.env
+.env.local
+*.local.conf
+
+# Claude Code internal
+.claude/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Test output
+.pytest_cache/
+.coverage
+htmlcov/

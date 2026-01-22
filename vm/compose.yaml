@@ -1,0 +1,55 @@
+# WinApps Windows Backend - Podman Compose
+# Uses dockur/windows for automated Windows installation
+# Designed for Fedora Silverblue/Bazzite (immutable systems)
+
+services:
+  windows:
+    image: ghcr.io/dockur/windows:latest
+    container_name: winapps-windows
+
+    # Environment for unattended installation
+    environment:
+      # Skip manual installation prompts
+      MANUAL: "N"
+      # Windows version (options: win11, win10, win11e, win10e, ltsc10, ltsc11)
+      VERSION: "win11"
+      # RAM allocation in GB
+      RAM_SIZE: "4G"
+      # CPU cores
+      CPU_CORES: "2"
+      # Disk size
+      DISK_SIZE: "64G"
+      # Default credentials for RDP access
+      USERNAME: "WinApps"
+      PASSWORD: "winapps"
+      # Enable RDP on first boot
+      RDP: "Y"
+
+    # Host networking for direct RDP access at 127.0.0.1:3389
+    ports:
+      - "127.0.0.1:3389:3389"
+      - "127.0.0.1:8006:8006"
+      - "127.0.0.1:5900:5900"
+
+    # Required capabilities
+    cap_add:
+      - NET_ADMIN
+
+    # Device passthrough for KVM acceleration
+    devices:
+      - /dev/kvm:/dev/kvm
+
+    # Volume mounts with :Z for SELinux compatibility
+    volumes:
+      # Persistent Windows storage
+      - ${STORAGE_DIR:-./storage}:/storage:Z
+
+    # Restart policy
+    restart: unless-stopped
+
+    # Security options for container
+    security_opt:
+      - label=type:container_runtime_t
+
+    # Stop timeout (Windows needs time to shut down)
+    stop_grace_period: 2m
