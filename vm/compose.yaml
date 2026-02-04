@@ -12,11 +12,11 @@ services:
       # Skip manual installation prompts
       MANUAL: "N"
       # Windows version (options: win11, win10, win11e, win10e, ltsc10, ltsc11)
-      VERSION: "win11"
+      VERSION: "ltsc10"
       # RAM allocation in GB
-      RAM_SIZE: "4G"
+      RAM_SIZE: "2G"
       # CPU cores
-      CPU_CORES: "2"
+      CPU_CORES: "1"
       # Disk size
       DISK_SIZE: "64G"
       # Default credentials for RDP access
@@ -24,6 +24,8 @@ services:
       PASSWORD: "winapps"
       # Enable RDP on first boot
       RDP: "Y"
+      # Run custom PowerShell script to configure network
+      RUN_SCRIPTS: "C:\\set_network.ps1"
 
     # Host networking for direct RDP access at 127.0.0.1:3389
     ports:
@@ -43,6 +45,8 @@ services:
     volumes:
       # Persistent Windows storage
       - ${STORAGE_DIR:-./storage}:/storage:Z
+      # Mount the network configuration script
+      - ./scripts/set_network.ps1:/set_network.ps1:Z
 
     # Restart policy
     restart: unless-stopped
